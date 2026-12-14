@@ -11,10 +11,10 @@ function doPost(e) {
   if (datos.tipo === 'camiseta') {
     hojaCamisetas().appendRow([
       new Date(),
-      datos.nombre_solo || datos.nombre || '(sin nombre)',
-      datos.apellidos || '',
-      datos.talla || '',
-      datos.movil || ''
+      comoTexto(datos.nombre_solo || datos.nombre || '(sin nombre)'),
+      comoTexto(datos.apellidos),
+      comoTexto(datos.talla),
+      comoTexto(datos.movil)
     ]);
     return ContentService.createTextOutput('OK');
   }
@@ -30,6 +30,13 @@ function doPost(e) {
   ]);
 
   return ContentService.createTextOutput('OK');
+}
+
+// Guarda el valor como texto tal cual: así el "+34" del móvil no se toma
+// por una fórmula y nadie puede colar una fórmula desde el formulario.
+function comoTexto(valor) {
+  const v = String(valor || '').trim();
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
 }
 
 function hojaCamisetas() {
