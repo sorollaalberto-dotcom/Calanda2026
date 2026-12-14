@@ -851,15 +851,15 @@
     margin-bottom:12px;letter-spacing:.02em;color:var(--crema);
   }
 
-  input[type="text"],input[type="tel"]{
+  input[type="text"],input[type="tel"],input[type="email"]{
     width:100%;padding:14px 16px;
     border:1px solid var(--crema-18);border-radius:12px;
     background:rgba(0,0,0,.15);color:var(--crema);
     font-size:1rem;font-family:inherit;font-weight:300;outline:none;
     transition:border-color .18s ease,background .18s ease;
   }
-  input[type="text"]::placeholder,input[type="tel"]::placeholder{color:var(--crema-45)}
-  input[type="text"]:focus,input[type="tel"]:focus{border-color:var(--ambar);background:rgba(0,0,0,.22)}
+  input[type="text"]::placeholder,input[type="tel"]::placeholder,input[type="email"]::placeholder{color:var(--crema-45)}
+  input[type="text"]:focus,input[type="tel"]:focus,input[type="email"]:focus{border-color:var(--ambar);background:rgba(0,0,0,.22)}
 
   .opciones{
     display:flex;gap:6px;
@@ -1279,6 +1279,12 @@
           <div class="campo-error" id="error-movil">Escribe un móvil válido.</div>
         </div>
 
+        <div class="campo">
+          <label class="etiqueta" for="correo">Correo electrónico</label>
+          <input type="email" id="correo" name="correo" placeholder="tu@correo.com" maxlength="120" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required>
+          <div class="campo-error" id="error-correo">Escribe un correo válido.</div>
+        </div>
+
         <button type="submit" id="btn-enviar">Pedir mi camiseta</button>
 
         <div class="mensaje" id="mensaje"></div>
@@ -1319,7 +1325,8 @@
     nombre: document.getElementById('error-nombre'),
     apellidos: document.getElementById('error-apellidos'),
     talla: document.getElementById('error-talla'),
-    movil: document.getElementById('error-movil')
+    movil: document.getElementById('error-movil'),
+    correo: document.getElementById('error-correo')
   };
 
   let pedidoGuardado = null;
@@ -1332,6 +1339,7 @@
     document.getElementById('nombre').value = pedidoGuardado.nombre || '';
     document.getElementById('apellidos').value = pedidoGuardado.apellidos || '';
     document.getElementById('movil').value = pedidoGuardado.movil || '';
+    document.getElementById('correo').value = pedidoGuardado.correo || '';
     const r = formCamiseta.querySelector('input[name="talla"][value="' + pedidoGuardado.talla + '"]');
     if (r) r.checked = true;
     yaPedido.style.display = 'block';
@@ -1353,22 +1361,25 @@
     const talla = datos.get('talla');
     const movil = datos.get('movil').trim();
     const digitos = movil.replace(/\D/g, '');
+    const correo = datos.get('correo').trim();
 
     const fallos = {
       nombre: !nombre,
       apellidos: !apellidos,
       talla: !talla,
-      movil: digitos.length < 9 || digitos.length > 13
+      movil: digitos.length < 9 || digitos.length > 13,
+      correo: !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)
     };
     Object.keys(fallos).forEach(k => { if (fallos[k]) errores[k].style.display = 'block'; });
     if (Object.values(fallos).some(Boolean)) return;
 
-    const nuevo = { nombre, apellidos, talla, movil };
+    const nuevo = { nombre, apellidos, talla, movil, correo };
     if (pedidoGuardado &&
         pedidoGuardado.nombre === nombre &&
         pedidoGuardado.apellidos === apellidos &&
         pedidoGuardado.talla === talla &&
-        pedidoGuardado.movil === movil) {
+        pedidoGuardado.movil === movil &&
+        pedidoGuardado.correo === correo) {
       mostrarMensaje('Ya tenemos este mismo pedido.', 'error');
       return;
     }
@@ -1379,6 +1390,7 @@
     envio.append('apellidos', apellidos);
     envio.append('talla', talla);
     envio.append('movil', movil);
+    envio.append('correo', correo);
     // El script antiguo solo guarda nombre, asiste y cena: van rellenos para que no se pierda nada.
     envio.append('nombre', nombre + ' ' + apellidos);
     envio.append('asiste', 'Camiseta talla ' + talla);
@@ -1392,7 +1404,7 @@
       try { localStorage.setItem('sobremesa-camiseta', JSON.stringify(nuevo)); } catch(e) {}
       pedidoGuardado = nuevo;
       yaPedido.style.display = 'block';
-      mostrarMensaje('¡Pedido recibido! Te contactaremos por WhatsApp para confirmarlo.', 'ok');
+      mostrarMensaje('¡Pedido recibido! Te llegará un correo de confirmación y te contactaremos por WhatsApp.', 'ok');
     } catch (e) {
       mostrarMensaje('No se pudo enviar. Comprueba tu conexión e inténtalo de nuevo.', 'error');
     } finally {
