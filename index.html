@@ -163,6 +163,7 @@
   .menu-overlay.abierto .menu-nav a:nth-child(3){transition-delay:0s,0s,.12s,.12s}
   .menu-overlay.abierto .menu-nav a:nth-child(4){transition-delay:0s,0s,.18s,.18s}
   .menu-overlay.abierto .menu-nav a:nth-child(5){transition-delay:0s,0s,.24s,.24s}
+  .menu-overlay.abierto .menu-nav a:nth-child(6){transition-delay:0s,0s,.3s,.3s}
   .menu-cta{
     padding:24px 0 48px;
   }
@@ -624,6 +625,67 @@
     .idea-foto{grid-area:foto;position:sticky;top:92px;width:100%}
   }
 
+  /* ── RECAP ──────────────────────────────── */
+  .recap-cabeza{text-align:center}
+  .recap-cabeza .seccion-eyebrow{margin-inline:auto}
+  .recap .titulo-editorial{margin:0 auto clamp(28px,5vh,44px)}
+  .recap .titulo-editorial em{color:var(--ambar)}
+  .recap-video{
+    position:relative;
+    max-width:min(720px,calc((100svh - 150px) * 4 / 3));
+    margin:0 auto;
+    border-radius:20px;
+    overflow:hidden;
+    background:#03240F;
+    box-shadow:0 0 0 1px var(--crema-18),0 30px 70px -30px rgba(0,0,0,.7);
+  }
+  .recap-video video{
+    display:block;width:100%;height:auto;
+    aspect-ratio:4/3;object-fit:cover;
+    background:#03240F;
+    cursor:pointer;
+  }
+  .recap-play{
+    position:absolute;left:50%;top:50%;
+    width:76px;height:76px;margin:-38px 0 0 -38px;
+    border:0;border-radius:50%;
+    background:rgba(240,221,184,.92);color:var(--verde);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    box-shadow:0 12px 30px -10px rgba(0,0,0,.6);
+    transition:opacity .3s ease,transform .2s ease;
+  }
+  .recap-play svg{width:30px;height:30px;fill:currentColor;margin-left:4px}
+  .recap-play:hover{transform:scale(1.05)}
+  .recap-video.reproduciendo .recap-play{opacity:0;pointer-events:none}
+  .recap-sonido{
+    position:absolute;right:14px;bottom:14px;
+    display:inline-flex;align-items:center;gap:8px;
+    padding:.6em 1em;
+    border:1px solid rgba(240,221,184,.28);border-radius:980px;
+    background:rgba(15,31,23,.72);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    color:var(--crema);
+    font:400 .78rem/1 var(--sans);letter-spacing:.06em;
+    cursor:pointer;
+    transition:border-color .2s,background .2s;
+  }
+  .recap-sonido:hover{border-color:var(--ambar)}
+  .recap-sonido svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .recap-sonido svg path:first-child{fill:currentColor;stroke:none}
+  .recap-sonido .ico-sonido{display:none}
+  .recap-sonido[aria-pressed="true"] .ico-sonido{display:block}
+  .recap-sonido[aria-pressed="true"] .ico-mudo{display:none}
+  .recap-pie{
+    margin:clamp(22px,4vh,32px) auto 0;
+    text-align:center;
+    font-family:var(--serif);
+    font-size:clamp(1.05rem,3.4vw,1.35rem);
+    color:var(--crema-70);
+    max-width:26em;
+  }
+  .recap-pie em{color:var(--ambar)}
+
   /* ── PARA LLEVARTE PUESTO ───────────────── */
   .puesta{
     background:var(--crema);
@@ -1021,6 +1083,7 @@
   </div>
   <nav class="menu-nav">
     <a href="#el-plan" onclick="cerrarMenu()">El plan</a>
+    <a href="#recap" onclick="cerrarMenu()">3 de octubre</a>
     <a href="#la-idea" onclick="cerrarMenu()">La esencia</a>
     <a href="#recuperar" onclick="cerrarMenu()">Recuperar</a>
     <a href="#el-yeye" onclick="cerrarMenu()">El Yeye</a>
@@ -1156,6 +1219,30 @@
   </div>
 
   <p class="liando surge">Exactamente como ocurría antes. Se te iba liando poco a poco. Y precisamente ahí estaba la gracia.</p>
+</section>
+
+<!-- RECAP 3 DE OCTUBRE -->
+<section id="recap" class="recap marco-ancho">
+  <div class="recap-cabeza">
+    <p class="seccion-eyebrow surge">3 DE OCTUBRE · ASÍ FUE</p>
+    <h2 class="titulo-editorial surge">Así se lió<br><em>el 3 de octubre.</em></h2>
+  </div>
+
+  <figure class="recap-video surge">
+    <video id="video-recap" src="recap-3-octubre.mp4" poster="recap-portada.jpg"
+           width="768" height="576" muted loop playsinline preload="metadata"
+           aria-label="Vídeo resumen de La Sobremesa del 3 de octubre"></video>
+    <button type="button" class="recap-play" id="recap-play" aria-label="Reproducir vídeo">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    </button>
+    <button type="button" class="recap-sonido" id="recap-sonido" aria-pressed="false">
+      <svg class="ico-mudo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+      <svg class="ico-sonido" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>
+      <span>Activar sonido</span>
+    </button>
+  </figure>
+
+  <p class="recap-pie surge">Gracias a todos los que os sentasteis a la mesa. <em>El plan continúa.</em></p>
 </section>
 
 <!-- PARA LLEVARTE PUESTO -->
@@ -1443,6 +1530,43 @@
     el.dataset.zona = zona;
     vigia.observe(el);
   });
+
+  const video = document.getElementById('video-recap');
+  const marcoVideo = video.closest('.recap-video');
+  const btnPlay = document.getElementById('recap-play');
+  const btnSonido = document.getElementById('recap-sonido');
+  const sinAnimaciones = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let pausadoPorUsuario = false;
+  let sonidoActivado = false;
+
+  function reproducir(){ const p = video.play(); if (p && p.catch) p.catch(() => {}); }
+  video.addEventListener('play', () => marcoVideo.classList.add('reproduciendo'));
+  video.addEventListener('pause', () => marcoVideo.classList.remove('reproduciendo'));
+
+  function alternar(){
+    if (video.paused) { pausadoPorUsuario = false; reproducir(); }
+    else { pausadoPorUsuario = true; video.pause(); }
+  }
+  video.addEventListener('click', alternar);
+  btnPlay.addEventListener('click', alternar);
+
+  btnSonido.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted && !sonidoActivado) { sonidoActivado = true; video.currentTime = 0; }
+    btnSonido.setAttribute('aria-pressed', String(!video.muted));
+    btnSonido.querySelector('span').textContent = video.muted ? 'Activar sonido' : 'Silenciar';
+    if (video.paused) { pausadoPorUsuario = false; reproducir(); }
+  });
+
+  new IntersectionObserver((entradas) => {
+    entradas.forEach(e => {
+      if (e.isIntersecting) {
+        if (!sinAnimaciones && !pausadoPorUsuario) reproducir();
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, { threshold: .5 }).observe(video);
 
   const ojo = new IntersectionObserver((entradas)=>{
     entradas.forEach(e=>{
